@@ -1,0 +1,55 @@
+<div class="container mt-4" style="max-width: 700px;">
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Adicionar Novo Jogo</h2>
+
+    <button class="btn btn-outline-secondary" (click)="cancel()">
+      Voltar
+    </button>
+  </div>
+
+  <div *ngIf="error()" class="alert alert-danger">
+    {{ error() }}
+  </div>
+
+  <form class="card shadow-sm">
+    <div class="card-body">
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Título</label>
+        <input class="form-control" [(ngModel)]="title" name="title" />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Gênero</label>
+        <input class="form-control" [(ngModel)]="genre" name="genre" />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Tags</label>
+        <input class="form-control" [(ngModel)]="tags" name="tags" />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Preço</label>
+        <input
+          type="number"
+          class="form-control"
+          [(ngModel)]="price"
+          name="price"
+        />
+      </div>
+
+      <button
+        class="btn btn-success w-100"
+        type="button"
+        (click)="save()"
+        [disabled]="saving()"
+      >
+        {{ saving() ? 'Salvando...' : 'Salvar Jogo' }}
+      </button>
+
+    </div>
+  </form>
+
+</div>

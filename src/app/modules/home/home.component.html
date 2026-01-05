@@ -1,0 +1,78 @@
+<div class="container mt-4">
+
+  <h2 class="mb-4">Dashboard</h2>
+
+  <div *ngIf="loading()" class="text-center py-4">
+    <div class="spinner-border"></div>
+  </div>
+
+  <div class="row g-4" *ngIf="!loading()">
+
+    <!-- Total de Jogos -->
+    <div class="col-md-3">
+      <div class="card shadow-sm">
+        <div class="card-body text-center">
+          <h5 class="card-title">Jogos</h5>
+          <h2>{{ totalGames() }}</h2>
+          <a routerLink="/games" class="btn btn-primary btn-sm mt-2">Ver jogos</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Total de Usuários -->
+    <div class="col-md-3">
+      <div class="card shadow-sm">
+        <div class="card-body text-center">
+          <h5 class="card-title">Usuários</h5>
+          <h2>{{ totalUsers() }}</h2>
+          <a routerLink="/users" class="btn btn-primary btn-sm mt-2">Ver usuários</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Total de Pagamentos -->
+    <div class="col-md-3">
+      <div class="card shadow-sm">
+        <div class="card-body text-center">
+          <h5 class="card-title">Pagamentos</h5>
+          <h2>{{ totalPayments() }}</h2>
+          <a routerLink="/payments" class="btn btn-primary btn-sm mt-2">Ver pagamentos</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pagamentos Pendentes -->
+    <div class="col-md-3">
+      <div class="card shadow-sm">
+        <div class="card-body text-center">
+          <h5 class="card-title">Pendentes</h5>
+          <h2>{{ pendingPayments() }}</h2>
+          <a routerLink="/payments" class="btn btn-warning btn-sm mt-2">Ver pendentes</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <hr class="my-5">
+
+  <!-- Atalhos -->
+  <h4 class="mb-3">Atalhos Rápidos</h4>
+
+  <div class="list-group">
+
+    <a routerLink="/games/create" class="list-group-item list-group-item-action">
+      ➕ Criar novo jogo
+    </a>
+
+    <a routerLink="/users/register" class="list-group-item list-group-item-action">
+      👤 Registrar novo usuário
+    </a>
+
+    <a routerLink="/payments/create" class="list-group-item list-group-item-action">
+      💳 Criar pagamento
+    </a>
+
+  </div>
+
+</div>

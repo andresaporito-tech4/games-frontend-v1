@@ -1,0 +1,92 @@
+<div class="container mt-4">
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Jogos</h2>
+
+    <button class="btn btn-success" (click)="add()">
+      + Adicionar
+    </button>
+
+  </div>
+
+  <!-- FILTROS -->
+  <div class="card mb-4">
+    <div class="card-body">
+
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label fw-semibold">Buscar por nome</label>
+          <input class="form-control" placeholder="Elden Ring..." [(ngModel)]="query">
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label fw-semibold">Filtrar por gênero</label>
+          <input class="form-control" placeholder="RPG, Racing..." [(ngModel)]="genre">
+        </div>
+
+        <div class="col-md-2 d-flex align-items-end">
+          <button class="btn btn-primary w-100" (click)="search()">
+            Filtrar
+          </button>
+        </div>
+
+        <div class="col-md-2 d-flex align-items-end">
+          <button class="btn btn-outline-secondary w-100" (click)="resetFilters()">
+            Limpar
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- LOADING -->
+  <div *ngIf="loading()" class="text-center py-3">
+    <div class="spinner-border"></div>
+  </div>
+
+  <!-- ERROR -->
+  <div *ngIf="error()" class="alert alert-danger">
+    {{ error() }}
+  </div>
+
+  <!-- TABELA -->
+  <table *ngIf="!loading() && games().length" class="table table-hover align-middle">
+
+    <thead class="table-light">
+      <tr>
+        <th>Título</th>
+        <th>Gênero</th>
+        <th>Tags</th>
+        <th>Preço</th>
+        <th class="text-end">Ações</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let g of games()">
+        <td>{{ g.title }}</td>
+        <td>{{ g.genre }}</td>
+        <td>{{ g.tags }}</td>
+        <td>R$ {{ g.price }}</td>
+
+        <td class="text-end">
+          <button class="btn btn-sm btn-primary me-2" (click)="viewDetails(g.id)">
+            Detalhes
+          </button>
+
+          <button class="btn btn-sm btn-danger" (click)="delete(g.id)">
+            Excluir
+          </button>
+        </td>
+      </tr>
+    </tbody>
+
+  </table>
+
+  <!-- NENHUM RESULTADO -->
+  <p *ngIf="!loading() && !games().length" class="text-muted mt-3">
+    Nenhum jogo encontrado.
+  </p>
+
+</div>

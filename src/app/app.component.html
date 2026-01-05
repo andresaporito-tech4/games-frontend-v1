@@ -1,0 +1,47 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+  <div class="container">
+    <a class="navbar-brand" routerLink="/">Games Frontend</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+
+        <!-- GAMES -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Games</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" routerLink="/games">Listar Games</a></li>
+            <li><a class="dropdown-item" routerLink="/games/create">Criar Game</a></li>
+          </ul>
+        </li>
+
+        <!-- USERS -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Usuários</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" routerLink="/users">Listar Usuários</a></li>
+            <li><a class="dropdown-item" routerLink="/users/register">Registrar Usuário</a></li>
+          </ul>
+        </li>
+
+        <!-- PAYMENTS -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Pagamentos</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" routerLink="/payments">Listar Pagamentos</a></li>
+            <li><a class="dropdown-item" routerLink="/payments/create">Criar Pagamento</a></li>
+            <li><a class="dropdown-item" routerLink="/payments/status">Consultar Status</a></li>
+          </ul>
+        </li>
+
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-4">
+  <router-outlet></router-outlet>
+</div>

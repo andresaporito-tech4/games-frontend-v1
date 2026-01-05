@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: games-frontend
+  namespace: fiap-cloud-games
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: games-frontend
+  template:
+    metadata:
+      labels:
+        app: games-frontend
+    spec:
+      containers:
+        - name: games-frontend
+          image: games-frontend:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 80

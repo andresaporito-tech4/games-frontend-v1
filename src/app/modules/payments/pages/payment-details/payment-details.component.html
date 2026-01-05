@@ -1,0 +1,98 @@
+<div class="container mt-4" style="max-width: 800px;">
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Detalhes do Pagamento</h2>
+
+    <button class="btn btn-outline-secondary" (click)="back()">
+      Voltar
+    </button>
+  </div>
+
+  <!-- LOADING -->
+  <div *ngIf="loading()" class="text-center py-4">
+    <div class="spinner-border"></div>
+  </div>
+
+  <!-- ERRO -->
+  <div *ngIf="error()" class="alert alert-danger">
+    {{ error() }}
+  </div>
+
+  <!-- DETALHES -->
+  <div class="card shadow-sm" *ngIf="payment() && !loading()">
+    <div class="card-body">
+
+      <!-- Status -->
+      <h5>Status</h5>
+      <span class="badge"
+            [class.bg-secondary]="payment().status === 'pending'"
+            [class.bg-success]="payment().status === 'approved'"
+            [class.bg-danger]="payment().status === 'rejected'"
+            [class.bg-warning]="payment().status === 'canceled'">
+        {{ payment().status }}
+      </span>
+
+      <hr>
+
+      <!-- Usuário -->
+      <h5>Usuário</h5>
+      <div *ngIf="user()">
+        <strong>{{ user().name }}</strong>  
+        <div class="text-muted">{{ user().email }}</div>
+      </div>
+
+      <hr>
+
+      <!-- Itens -->
+      <h5>Jogos no Pedido</h5>
+
+      <ul class="list-group mb-3">
+        <li class="list-group-item" *ngFor="let g of items()">
+          <strong>{{ g.title }}</strong>
+          <div class="text-muted">{{ g.genre }}</div>
+        </li>
+      </ul>
+
+      <hr>
+
+      <!-- Ações -->
+      <div class="d-flex gap-2">
+
+        <button *ngIf="payment().status === 'pending'"
+                class="btn btn-success w-100"
+                [disabled]="saving()"
+                (click)="approve()">
+          Aprovar
+        </button>
+
+        <button *ngIf="payment().status === 'pending'"
+                class="btn btn-danger w-100"
+                [disabled]="saving()"
+                (click)="reject()">
+          Rejeitar
+        </button>
+
+        <button *ngIf="payment().status !== 'canceled'"
+                class="btn btn-warning w-100"
+                [disabled]="saving()"
+                (click)="cancel()">
+          Cancelar
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Eventos -->
+  <h4 class="mt-4">Eventos</h4>
+  <ul class="list-group">
+    <li class="list-group-item" *ngFor="let ev of events()">
+      <strong>{{ ev.type }}</strong>
+      <div class="text-muted small">
+        {{ ev.created_at | date:'short' }}
+      </div>
+    </li>
+  </ul>
+
+</div>

@@ -1,0 +1,68 @@
+<div class="container mt-4" style="max-width: 700px;">
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Novo Pagamento</h2>
+
+    <button class="btn btn-outline-secondary" (click)="cancel()">
+      Voltar
+    </button>
+  </div>
+
+  <div *ngIf="error()" class="alert alert-danger">
+    {{ error() }}
+  </div>
+
+  <div *ngIf="loading()" class="text-center py-3">
+    <div class="spinner-border"></div>
+  </div>
+
+  <form class="card shadow-sm" *ngIf="!loading()">
+    <div class="card-body">
+
+      <!-- Usuário -->
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Usuário</label>
+        <select class="form-select" [(ngModel)]="userId" name="userId">
+          <option value="">Selecione...</option>
+          <option *ngFor="let u of users()" [value]="u.id">
+            {{ u.name }} ({{ u.email }})
+          </option>
+        </select>
+      </div>
+
+      <!-- Jogos -->
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Adicionar Jogos</label>
+        <div class="input-group">
+
+          <select class="form-select" [(ngModel)]="selectedGameId" name="gameSelect">
+            <option value="">Selecione um jogo...</option>
+            <option *ngFor="let g of games()" [value]="g.id">
+              {{ g.title }} ({{ g.genre }})
+            </option>
+          </select>
+
+          <button class="btn btn-primary" type="button" (click)="addItem()">Adicionar</button>
+        </div>
+      </div>
+
+      <!-- Lista de jogos adicionados -->
+      <ul class="list-group mb-3" *ngIf="items.length">
+        <li class="list-group-item d-flex justify-content-between align-items-center"
+            *ngFor="let item of items">
+          {{ item.title }} ({{ item.genre }})
+
+          <button class="btn btn-sm btn-outline-danger" (click)="removeItem(item.id)">
+            Remover
+          </button>
+        </li>
+      </ul>
+
+      <button class="btn btn-success w-100" [disabled]="saving()" (click)="save()">
+        {{ saving() ? 'Criando...' : 'Criar Pagamento' }}
+      </button>
+
+    </div>
+  </form>
+
+</div>

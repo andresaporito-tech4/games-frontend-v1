@@ -1,0 +1,12 @@
+<h2 class="mb-4">Status do Pagamento</h2>
+
+<div class="card p-4 shadow-sm">
+  <label class="form-label">ID do pagamento:</label>
+  <input class="form-control mb-3" [(ngModel)]="id" />
+
+  <button class="btn btn-primary w-100" (click)="check()">Consultar</button>
+</div>
+
+<div *ngIf="status" class="alert alert-info mt-4">
+  <pre>{{ status | json }}</pre>
+</div>
